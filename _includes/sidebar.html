@@ -13,7 +13,9 @@
   <button class="sidebar-tree-btn" type="button" data-sidebar-collapse-all>{{ ui.collapse_all | default: 'Collapse all' }}</button>
 </div>
 {% endif %}
+{% if tree_level == 1 %}
 <nav class="sidebar-nav{% if single_root_home_mode %} is-single-root-home{% endif %}" aria-label="{{ ui.topic_tree_navigation | default: 'Topic tree navigation' | escape }}" data-sidebar-nav{% if single_root_home_mode %} data-sidebar-single-root-home{% endif %}>
+{% endif %}
   <ul class="sidebar-list" data-sidebar-level="{{ tree_level }}">
     {% if single_root_home_mode %}
     <li class="sidebar-item sidebar-home-item" data-sidebar-level="{{ tree_level }}">
@@ -40,17 +42,22 @@
       {% if has_children and is_fixed_home_root == false %}
       <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="{% if is_expanded %}true{% else %}false{% endif %}" aria-label="{% if is_expanded %}{{ ui.collapse_section | default: 'Collapse section' | escape }}{% else %}{{ ui.expand_section | default: 'Expand section' | escape }}{% endif %}: {{ sidebar_full | escape }}" title="{% if is_expanded %}{{ ui.collapse_section | default: 'Collapse section' | escape }}{% else %}{{ ui.expand_section | default: 'Expand section' | escape }}{% endif %}">{% if is_expanded %}-{% else %}+{% endif %}</button>
       {% endif %}
-      <a class="sidebar-link{% if page.url == item.url %} is-current{% endif %}{% if is_fixed_home_root %} sidebar-link-root-topic{% endif %}" href="{{ item.url | relative_url }}" title="{{ sidebar_full | escape }}" aria-label="{{ ui.open_report | default: 'Open report' | escape }}: {{ sidebar_full | escape }}" data-sidebar-search="{{ item.title | downcase }} {{ sidebar_full | downcase }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | default: item.title_full }}</a>
+      <a class="sidebar-link{% if page.url == item.url %} is-current{% endif %}{% if is_fixed_home_root %} sidebar-link-root-topic{% endif %}" href="{{ item.url | relative_url }}" title="{{ sidebar_full | escape }}" aria-label="{{ ui.open_report | default: 'Open report' | escape }}: {{ sidebar_full | escape }}" data-sidebar-search="{{ item.title | downcase | escape }} {{ sidebar_full | downcase | escape }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | default: item.title_full | escape }}</a>
       {% if has_children %}
         {% assign next_level = tree_level | plus: 1 %}
         <div class="sidebar-children" data-sidebar-children>
           {% include sidebar.html items=item.children level=next_level %}
+          {% if tree_level >= 2 %}
+          <script type="application/json" data-sidebar-branch>{{ item.children | jsonify | replace: '<', '\u003c' }}</script>
+          {% endif %}
         </div>
       {% endif %}
     </li>
     {% endfor %}
   </ul>
+{% if tree_level == 1 %}
 </nav>
+{% endif %}
 {% if include.show_tools %}
 <div class="sidebar-tools" role="search" aria-label="{{ ui.search | default: 'Search' | escape }}">
   <label class="sidebar-tools-label" for="sidebar-filter">{{ ui.search | default: 'Search' }}</label>

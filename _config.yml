@@ -9,11 +9,11 @@ lang: 'en'
 locale: 'en'
 text_direction: 'ltr'
 direction: 'ltr'
-visual_profile: 'atlas'
+visual_profile: 'compact'
 site_visual_identity: 'signal-cobalt'
 site_visual_identity_source: 'remote_model'
 site_visual_identity_confidence: 'high'
-layout_archetype: 'atlas'
+layout_archetype: 'dossier'
 visual_palette: 'signal-cobalt'
 visual_motif: 'horizon'
 font_heading: 'Space Grotesk'
@@ -27,24 +27,30 @@ appearance_color_default: 'dark'
 mobile_layout_mode: 'article-first'
 mobile_sidebar_mode: 'collapsible'
 mobile_sidebar_default: 'closed'
-endnotes_mode: 'auto'
+endnotes_mode: 'collapsed'
 endnotes_collapse_threshold: 4
 endnotes_initial_visible: 3
 endnotes_show_accessed: false
 social_cards_enabled: true
-social_card_max_level: 1
+social_infographic_candidates_enabled: true
+social_card_max_level: 0
+social_card_template_version: '2'
+social_preview_audit_enabled: true
+social_preview_contact_sheet_enabled: true
 native_share_enabled: true
 article_schema_enabled: true
-baseurl: ""
-url: "https://ai-bloom.branchoria.com"
+baseurl: ''
+url: 'https://ai-bloom.branchoria.com'
 ui_priority: 'home-first'
 homepage_audience_mode: 'production'
 homepage_copy_policy: 'polished'
 home_layout_mode: 'vertical'
 auto_home_layout_mode: 'catalog'
 hierarchy_viz_mode: 'cluster-diagram'
-ui_bundle_version: 'build-1790786071'
+ui_bundle_version: 'build-1795705246'
 google_site_verification: ''
+phoenix_network_hub_url: ''
+phoenix_network_hub_label: ''
 draft_noindex: false
 theme: minima
 plugins:
@@ -60,12 +66,50 @@ defaults:
       layout: default
 ui_strings:
   home: Home
+  ebay_section_kicker: eBay marketplace picks
+  ebay_section_title: Marketplace Finds
+  ebay_section_intro: Marketplace listing ideas related to this topic.
+  ebay_section_title_samples: Marketplace Samples
+  ebay_section_title_collector: Collector Marketplace Finds
+  ebay_section_intro_examples: Example marketplace items related to this page. Use the search link to explore similar finds on eBay.
+  ebay_section_intro_validated: Live-tested eBay searches with available results related to this page.
+  ebay_section_intro_coverage: Topic-anchored marketplace searches for visual, collectible, or second-hand items related to this page.
+  ebay_section_intro_collector: Collector-focused marketplace searches for second-hand merch, bundles, and display-ready finds related to this topic.
+  ebay_kicker_related: Related eBay result
+  ebay_kicker_current: Current eBay listing
+  ebay_kicker_example: Example eBay result
+  ebay_cta_view_listing: View listing on eBay
+  ebay_cta_browse_similar: Browse similar on eBay
+  ebay_cta_browse_similar_domain: Browse similar on {domain}
+  ebay_cta_check_price: Check current price
+  ebay_cta_see_similar: See similar listings
+  ebay_seller_prefix: 'Seller: {name}'
+  ebay_ships_from_prefix: 'Located in: {place}'
+  ebay_selected_from: Selected from
+  ebay_selected_on: 'on'
+  ebay_browse_cta: Browse more on {domain}
+  ebay_browse_cta_static: Browse more on eBay
+  ebay_search_button: Browse eBay
+  ebay_disclosure: Example items shown for inspiration; availability and pricing can change. {brand} may earn a commission if you purchase through outbound eBay links.
+  ebay_market_label: Shop location
+  ebay_market_using: Using
+  ebay_market_aria_label: Choose eBay shop location
+  affiliate_disclosure_amazon_ebay: Amazon and eBay links on this page may earn a commission through their respective partner programmes.
+  affiliate_disclosure_amazon: As an Amazon Associate I earn from qualifying purchases.
+  affiliate_disclosure_ebay: Some eBay links on this page may earn a commission through the eBay Partner Network.
+  affiliate_disclosure_editorial: This curated list is editorial only; no affiliate channel is configured.
   overview: Overview
   overview_prefix: 'Overview:'
   contents: Contents
+  website_contents: All pages
   close: Close
   open_contents: Open contents
   close_contents: Close contents
+  citation_meta_published: 'Published: {text}'
+  citation_meta_accessed: 'Accessed: {text}'
+  citation_view_source: 'View source: {text}'
+  citation_snippet_endnote_fallback: Source details in endnotes.
+  citation_open_source_on: Open source on {text}.
   show_appearance_settings: Show appearance settings
   appearance_menu_moved_here: The appearance menu has moved here.
   appearance: Appearance
@@ -95,8 +139,32 @@ ui_strings:
   expand_all: Expand all
   collapse_all: Collapse all
   jump_to_endnotes: Jump to endnotes
+  endnotes_summary_noun_references: references
+  endnotes_summary_noun_endnotes: endnotes
+  endnotes_summary_all_template: Showing all {count} {noun}.
+  endnotes_summary_partial_template: Showing first {visible} of {total} {noun}.
+  endnotes_show_fewer: Show fewer references
+  endnotes_show_more_template: Show {count} more references
   back_to_top: Back to top
+  report_details: Report details
+  report_actions: Report actions
+  published_date: Published
+  sources: sources
+  graphics: graphics
+  share_page: Share
+  copy_link: Copy link
+  download_social_image: Download image
+  cite_page: Cite page
+  print_save: Print / save
+  privacy_policy: Privacy Policy
+  share_opened: Share dialog opened
+  share_unavailable: Sharing unavailable; link copied
+  social_image_downloaded: Image download started
+  link_copied: Link copied
+  citation_copied: Citation copied
+  copy_failed: Copy failed
   topic_tree: Topic Tree
+  topics: Topics
   follow_this_branch: Follow this branch
   parent_topic: Parent topic
   peer_reports: Related pages
@@ -122,7 +190,7 @@ ui_strings:
   site_summary: Site summary
   topic_guide: Topic guide
   navigate: Navigate
-  browse_reports: Search pages
+  browse_reports: Browse pages
   main_topic: Main topic
   quick_links: Quick links
   footer_main_topic_intro: Start with the main overview, then explore the related pages.
@@ -132,7 +200,15 @@ ui_strings:
   footer_use_this_site_copy: Start on the homepage. Use Search pages to search the collection, and open Topics or Outline when you want extra navigation.
   built_for_long_form_topic_maps_and_report_collections: Built for long-form topic maps and article collections.
   affiliate_and_ai_disclosure: Affiliate & AI Disclosure
-  footer_ai_and_affiliate_disclosure: Pages are researched and written with AI assistance and may contain errors. Some outbound links may earn Branchoria a commission.
+  footer_ai_and_affiliate_disclosure: Pages are researched and written with AI assistance and may contain errors. Some outbound links may earn {brand} a commission.
+  footer_capture_heading: Get the briefing
+  footer_capture_copy: One short email when new research is published. No spam, unsubscribe anytime.
+  footer_capture_email_label: Email address
+  footer_capture_submit: Subscribe
+  footer_capture_consent: By subscribing you agree to the privacy policy.
+  consent_banner_message: This site uses cookies for audience measurement and ads. Choose Accept to allow them, or Reject to continue without them.
+  consent_accept: Accept
+  consent_reject: Reject
   learn_more: Learn more.
   restore_page_outline: Restore page outline
   restore_contents: Restore contents
@@ -161,9 +237,12 @@ ui_strings:
   back_to_pinned: Back to Pinned
   back_to_overview: Back to Overview
   related_reports: Related pages
-  closest_reports: Closest pages
+  closest_reports: More in this section
+  explore_another_branch: Explore another branch
   further_reading: Further Reading
   open_on_youtube: Open on YouTube
+  embed_consent_play_label: 'Play video: {title}'
+  embed_consent_note: Play loads YouTube only after you consent.
   topic_tree_site_title_suffix: Topic Tree
   research_topic_tree: Research Topic Tree
   site_description_single_topic: Practical guides on {topic}, organized for fast browsing and comparison.
@@ -174,47 +253,11 @@ ui_strings:
   homepage_view_options: Homepage view options
   auto_mode: Auto
   cluster_mode: Tree view
+  vertical_mode: Vertical
   catalog_mode: Catalog
   cycle_homepage_test_view: Cycle homepage test view
   home_mode_switcher_note: Use QA mode to compare alternate homepage layouts before publishing.
   scope: Scope
-  search_reports: Search pages
-  search_topic_branch_or_keyword: Search topic, branch, or keyword...
-  no_report_pages_generated: No pages were generated in this run.
-  further_reading_kicker: Amazon book picks
-  further_reading_intro_with_topic: Books and field guides related to {topic}.
-  further_reading_intro_default: Books and field guides related to this page.
-  further_reading_intro_suffix: Use these as the next step if you want deeper reading beyond the article.
-  further_reading_author_prefix: By
-  further_reading_open_book: Open {title} on Amazon
-  further_reading_cover_placeholder: Book
-  further_reading_book_cta: See on Amazon
-  further_reading_browse_more: Browse more on Amazon
-  further_reading_disclosure: As an Amazon Associate I earn from qualifying purchases.
-  further_reading_fallback_intro: No matched book cards were available for {topic}, so this fallback keeps a direct Amazon reading path visible.
-  further_reading_search_primary: Topical books
-  further_reading_search_secondary: Related search
-  further_reading_search_desc: Browse books, explainers and reference titles related to this topic.
-  further_reading_search_cta: Search Amazon
-  website_contents: All pages
-  report_details: Report details
-  report_actions: Report actions
-  sources: sources
-  graphics: graphics
-  share_page: Share
-  copy_link: Copy link
-  download_social_image: Download image
-  cite_page: Cite page
-  print_save: Print / save
-  share_opened: Share dialog opened
-  share_unavailable: Sharing unavailable; link copied
-  social_image_downloaded: Image download started
-  link_copied: Link copied
-  citation_copied: Citation copied
-  copy_failed: Copy failed
-  topics: Topics
-  explore_another_branch: Explore another branch
-  vertical_mode: Vertical
   search_panel_title: Search
   open_search: Open search
   close_search: Close search
@@ -231,8 +274,36 @@ ui_strings:
   search_kind_page_location: Page location
   search_kind_section_title: Section title
   search_kind_relevant_snippet: Relevant snippet
-
-# og:image default for pages without their own social image
-# (jekyll-seo-tag has no image fallback of its own; the head include
-# renders this when the page carries no image).
-og_image_default: /assets/images/AI_Bloom_Abun_98d3a6-overview-social-card.jpg
+  search_reports: Search pages
+  search_topic_branch_or_keyword: Search topic, branch, or keyword...
+  no_report_pages_generated: No pages were generated in this run.
+  skip_to_content: Skip to content
+  video_media_heading: 'Watch: the video evidence'
+  video_media_intro: Each clip was checked against YouTube before publication. The player loads only when you press play.
+  further_reading_author_prefix: By
+  further_reading_book_cta: See on Amazon
+  further_reading_browse_more: Browse more on Amazon
+  further_reading_cover_placeholder: Book
+  further_reading_disclosure: As an Amazon Associate I earn from qualifying purchases.
+  further_reading_fallback_intro: No matched book cards were available for {topic}, so this fallback keeps a direct Amazon reading path visible.
+  further_reading_intro_default: Books and field guides related to this page.
+  further_reading_intro_suffix: Use these as the next step if you want deeper reading beyond the article.
+  further_reading_intro_with_topic: Books and field guides related to {topic}.
+  further_reading_kicker: Amazon book picks
+  further_reading_open_book: Open {title} on Amazon
+  further_reading_search_cta: Search Amazon
+  further_reading_search_desc: Browse books, explainers and reference titles related to this topic.
+  further_reading_search_primary: Topical books
+  further_reading_search_secondary: Related search
+  youtube_duration_aria: Video length {text}
+  youtube_meta_around: around {text}
+  youtube_meta_channel: 'Channel: {text}'
+  youtube_meta_length: 'Length: {text}'
+  youtube_meta_uploaded: 'Uploaded: {text}'
+  youtube_meta_views: 'Views: {text}'
+  youtube_unit_hour: hour
+  youtube_unit_hours: hours
+  youtube_unit_minute: minute
+  youtube_unit_minutes: minutes
+  youtube_unit_second: second
+  youtube_unit_seconds: seconds

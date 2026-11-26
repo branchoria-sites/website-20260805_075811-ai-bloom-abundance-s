@@ -1,29 +1,7 @@
 ---
 layout: null
+sitemap: false
+permalink: /feed.xml
 ---
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | default: 'en' }}">
-  <title type="html">{{ site.title | strip_html | escape }}</title>
-  <subtitle>{{ site.description | strip_html | escape }}</subtitle>
-  <id>{{ '/' | absolute_url }}</id>
-  <link rel="self" href="{{ '/feed.xml' | absolute_url }}" type="application/atom+xml" />
-  <link rel="alternate" href="{{ '/' | absolute_url }}" type="text/html" hreflang="en" />
-  <updated>{{ site.time | date_to_xmlschema }}</updated>
-  <author><name>{{ site.title | strip_html | escape }}</name></author>
-{%- assign feed_pages = site.pages | where_exp: "p", "p.permalink" | where_exp: "p", "p.title" | where_exp: "p", "p.sitemap != false" -%}
-{%- assign feed_sorted = feed_pages | sort: "last_modified_at" | reverse -%}
-{%- assign feed_count = 0 -%}
-{%- for p in feed_sorted -%}
-{%- if feed_count >= 20 %}{% break %}{% endif -%}
-{%- if p.permalink == '/404.html' or p.search_page %}{% continue %}{% endif -%}
-  <entry>
-    <title type="html">{{ p.title | strip_html | escape_once }}</title>
-    <link href="{{ p.url | absolute_url }}" rel="alternate" type="text/html" title="{{ p.title | strip_html | escape_once }}" />
-    <published>{{ p.last_modified_at | default: site.time | date_to_xmlschema }}</published>
-    <updated>{{ p.last_modified_at | default: site.time | date_to_xmlschema }}</updated>
-    <id>{{ p.url | absolute_url }}</id>
-    <summary type="html">{{ p.description | default: p.hero_summary | default: p.title | strip_html | escape_once | truncate: 300 }}</summary>
-  </entry>
-{%- assign feed_count = feed_count | plus: 1 -%}
-{%- endfor -%}
-</feed>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | default: 'en' }}">{% assign feed_pages = site.html_pages | where_exp: "page", "page.search_page != true" | where_exp: "page", "page.tool_page != true" | where_exp: "page", "page.robots != 'noindex'" | where_exp: "page", "page.url != '/404.html'" | sort: "last_modified_at" | reverse %}<generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator><link href="{{ site.url }}{{ site.baseurl }}/feed.xml" rel="self" type="application/atom+xml" /><link href="{{ site.url }}{{ site.baseurl }}/" rel="alternate" type="text/html" hreflang="{{ site.lang | default: 'en' }}" /><updated>{{ site.time | date_to_xmlschema }}</updated><id>{{ site.url }}{{ site.baseurl }}/feed.xml</id><title type="html">{{ site.title | xml_escape }}</title>{% if site.description %}<subtitle>{{ site.description | xml_escape }}</subtitle>{% endif %}{% for page in feed_pages limit: 40 %}<entry><id>{{ site.url }}{{ site.baseurl }}{{ page.url }}</id><link href="{{ site.url }}{{ site.baseurl }}{{ page.url }}" rel="alternate" type="text/html" /><title type="html">{{ page.title | default: page.display_title | xml_escape }}</title><published>{{ page.date | default: site.time | date_to_xmlschema }}</published><updated>{{ page.last_modified_at | default: page.date | default: site.time | date_to_xmlschema }}</updated><summary type="html">{{ page.description | default: page.excerpt | strip_html | xml_escape | truncate: 300 }}</summary></entry>
+{% endfor %}</feed>

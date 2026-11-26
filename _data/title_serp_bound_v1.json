@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "constraint": "TITLE_SERP_BOUND_V1",
+ "bound": 60,
+ "audited": 222,
+ "violations": 2,
+ "findings": [
+  {
+   "schema_version": 1,
+   "constraint": "TITLE_SERP_BOUND_V1",
+   "page_id": "AI_Bloom_Abun_98d3a6_index",
+   "title": "AI Bloom Abundance Superintelligence and Humanity Sub-Topic Index",
+   "char_count": 65,
+   "bound": 60,
+   "derived_serp_title": "AI Bloom Abundance Superintelligence and Humanity Sub-Topic"
+  },
+  {
+   "schema_version": 1,
+   "constraint": "TITLE_SERP_BOUND_V1",
+   "page_id": "AI_Bloom_Abun_98d3a6_robotics_dang_4232ff_construction_e8d88a_robots_in_uns_8450a1",
+   "title": "How Demolition Robots Enter Buildings Too Dangerous for People",
+   "char_count": 62,
+   "bound": 60,
+   "derived_serp_title": "How Demolition Robots Enter Buildings Too Dangerous"
+  }
+ ],
+ "grants_authority": false,
+ "enforced_findings": [
+  {
+   "schema_version": 1,
+   "constraint": "TITLE_SERP_BOUND_V1",
+   "page_id": "AI_Bloom_Abun_98d3a6_index",
+   "title": "AI Bloom Abundance Superintelligence and Humanity Sub-Topic Index",
+   "char_count": 65,
+   "bound": 60,
+   "derived_serp_title": "AI Bloom Abundance Superintelligence and Humanity Sub-Topic",
+   "seo_title_set": true
+  },
+  {
+   "schema_version": 1,
+   "constraint": "TITLE_SERP_BOUND_V1",
+   "page_id": "AI_Bloom_Abun_98d3a6_robotics_dang_4232ff_construction_e8d88a_robots_in_uns_8450a1",
+   "title": "How Demolition Robots Enter Buildings Too Dangerous for People",
+   "char_count": 62,
+   "bound": 60,
+   "derived_serp_title": "How Demolition Robots Enter Buildings Too Dangerous",
+   "seo_title_set": true
+  }
+ ]
+}

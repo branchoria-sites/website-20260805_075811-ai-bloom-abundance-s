@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "site_id": "legacy-02dee19c2e93e7ec4bf2",
+  "within_scope_groups": {},
+  "across_scope_groups": {},
+  "summary": {
+    "total_records": 222,
+    "present_titles": 222,
+    "absent_or_short_titles": 0,
+    "within_scope_duplicate_groups": 0,
+    "across_scope_duplicate_groups": 0
+  }
+}

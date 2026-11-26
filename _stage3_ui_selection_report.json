@@ -1,0 +1,128 @@
+{
+  "selection_strategy": "shared-scorer",
+  "ui_priority": "home-first",
+  "site_shape": {
+    "report_count": 171,
+    "max_level": 4,
+    "deep_report_count": 160,
+    "level_1_count": 1,
+    "level_counts": {
+      "1": 1,
+      "2": 10,
+      "3": 40,
+      "4": 120
+    },
+    "max_children_any_node": 10,
+    "p90_children": 4,
+    "p90_topic_children": 10,
+    "avg_children": 3.33,
+    "primary_branch_count": 10,
+    "visible_nodes_depth_2": 11,
+    "visible_nodes_depth_3": 51,
+    "max_depth": 3,
+    "max_breadth": 120,
+    "breadth_by_depth": {
+      "0": 1,
+      "1": 10,
+      "2": 40,
+      "3": 120
+    },
+    "p90_title_length": 17,
+    "root_density_tier": "very-dense",
+    "top_branch_density_counts": {
+      "sparse": 0,
+      "balanced": 0,
+      "dense": 0,
+      "very-dense": 1
+    },
+    "long_title_branch_count": 0,
+    "single_root_tree": true,
+    "topic_labels": [
+      "Could AI Help Humanity Truly Flourish?"
+    ]
+  },
+  "selected": {
+    "site_visual_identity": "signal-cobalt",
+    "site_visual_identity_source": "remote_model",
+    "site_visual_identity_confidence": "high",
+    "visual_profile": "compact",
+    "layout_archetype": "dossier",
+    "home_layout_mode": "vertical",
+    "auto_home_layout_mode": "catalog",
+    "hierarchy_viz_mode": "cluster-diagram",
+    "palette": "signal-cobalt",
+    "motif": "horizon"
+  },
+  "candidates": [
+    {
+      "profile": "atlas",
+      "layout": "dossier",
+      "home_score": 44,
+      "article_score": 36,
+      "interaction_score": 16,
+      "score": 3600,
+      "reasons": [
+        "dossier improves dense article branches",
+        "single-root hierarchy benefits from clearer branch staging",
+        "atlas+dossier fits clustered overview"
+      ]
+    },
+    {
+      "profile": "compact",
+      "layout": "atlas",
+      "home_score": 58,
+      "article_score": 12,
+      "interaction_score": 13,
+      "score": 3520,
+      "reasons": [
+        "compact profile suits large hierarchies",
+        "single-root hierarchy benefits from clearer branch staging",
+        "compact+atlas fits clustered overview"
+      ]
+    },
+    {
+      "profile": "compact",
+      "layout": "compact-grid",
+      "home_score": 46,
+      "article_score": 18,
+      "interaction_score": 13,
+      "score": 3100,
+      "reasons": [
+        "compact profile suits large hierarchies",
+        "compact-grid handles dense trees"
+      ]
+    },
+    {
+      "profile": "atlas",
+      "layout": "atlas",
+      "home_score": 34,
+      "article_score": 18,
+      "interaction_score": 16,
+      "score": 2560,
+      "reasons": [
+        "single-root hierarchy benefits from clearer branch staging"
+      ]
+    },
+    {
+      "profile": "editorial",
+      "layout": "dossier",
+      "home_score": 24,
+      "article_score": 34,
+      "interaction_score": 14,
+      "score": 2500,
+      "reasons": [
+        "dossier improves dense article branches",
+        "single-root hierarchy benefits from clearer branch staging"
+      ]
+    },
+    {
+      "profile": "editorial",
+      "layout": "magazine",
+      "home_score": 12,
+      "article_score": 16,
+      "interaction_score": 14,
+      "score": 1360,
+      "reasons": []
+    }
+  ]
+}
